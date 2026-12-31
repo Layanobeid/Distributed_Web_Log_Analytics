@@ -1,0 +1,15 @@
+data/logs/*.log
+data/hostnames/*.csv
+data/**/*.log
+data/**/*.csv
+results/
+staging/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.vite/
+backend/cache/
+.vscode/
+.DS_Store
+*.log

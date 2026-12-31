@@ -1,0 +1,45 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0b1220; color: #e6edf7;
+}
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 240px; background: #0f1a2e; padding: 24px 16px;
+  border-right: 1px solid #1e2a44;
+}
+.sidebar h1 { font-size: 20px; color: #58a6ff; margin-bottom: 4px; }
+.sidebar .sub { font-size: 12px; color: #7d8ba6; margin-bottom: 32px; }
+.nav-item {
+  padding: 10px 14px; border-radius: 8px; cursor: pointer;
+  color: #9fb3c8; margin-bottom: 4px; font-size: 14px;
+  transition: all .15s;
+}
+.nav-item:hover { background: #16233d; color: #e6edf7; }
+.nav-item.active { background: #1d4ed8; color: #fff; font-weight: 600; }
+.main { flex: 1; padding: 32px; overflow-y: auto; }
+.main h2 { font-size: 24px; margin-bottom: 20px; color: #f0f6fc; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.card {
+  background: #0f1a2e; border: 1px solid #1e2a44; border-radius: 12px;
+  padding: 20px;
+}
+.card .label { font-size: 12px; color: #7d8ba6; text-transform: uppercase; letter-spacing: .5px; }
+.card .value { font-size: 28px; font-weight: 700; margin-top: 8px; color: #58a6ff; }
+.card .sub { font-size: 12px; color: #7d8ba6; margin-top: 4px; }
+.chart-box {
+  background: #0f1a2e; border: 1px solid #1e2a44; border-radius: 12px;
+  padding: 20px; margin-bottom: 24px;
+}
+.chart-box h3 { font-size: 15px; margin-bottom: 16px; color: #c9d6e8; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 10px; color: #7d8ba6; border-bottom: 1px solid #1e2a44; font-weight: 600; }
+td { padding: 10px; border-bottom: 1px solid #16233d; }
+.badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.badge.HIGH { background: #dc2626; color: #fff; }
+.badge.MEDIUM { background: #d97706; color: #fff; }
+.badge.LOW { background: #334155; color: #9fb3c8; }
+.badge.IGNORE { background: #1e293b; color: #64748b; }
+.green { color: #34d399; }
+.red { color: #f87171; }
+.loading { padding: 40px; text-align: center; color: #7d8ba6; }
