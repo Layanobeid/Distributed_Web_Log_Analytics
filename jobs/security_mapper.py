@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-import sys, os
+import sys,os
+sys.path.insert(0, '.')
 from log_parser import parse_line
-
 hostmap = {}
 if os.path.exists('client_hostname.csv'):
     with open('client_hostname.csv', encoding='utf-8', errors='ignore') as f:

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { getOverview } from '../api.js';
+import axios from 'axios';
 
-export default function Overview() {
+export default function Overview({ analysisId }) {
   const [d, setD] = useState(null);
-  useEffect(() => { getOverview().then(setD); }, []);
+  useEffect(() => {
+    if (!analysisId) return;
+    axios.get(`/api/analyses/${analysisId}/overview`).then(r => setD(r.data));
+  }, [analysisId]);
   if (!d) return <div className="loading">Loading…</div>;
-
   return (
     <>
       <h2>Overview</h2>

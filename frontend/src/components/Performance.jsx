@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { getPerformance } from '../api.js';
+import axios from 'axios';
 
-export default function Performance() {
+export default function Performance({ analysisId }) {
   const [d, setD] = useState(null);
-  useEffect(() => { getPerformance().then(setD); }, []);
+  useEffect(() => {
+    if (!analysisId) return;
+    axios.get(`/api/analyses/${analysisId}/performance`).then(r => setD(r.data));
+  }, [analysisId]);
   if (!d) return <div className="loading">Loading…</div>;
 
   return (

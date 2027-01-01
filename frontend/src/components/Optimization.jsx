@@ -1,10 +1,43 @@
 import { useEffect, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { getOptimization } from '../api.js';
+import axios from 'axios';
 
-export default function Optimization() {
+export default function Optimization({ analysisId }) {
   const [d, setD] = useState(null);
-  useEffect(() => { getOptimization().then(setD); }, []);
+  useEffect(() => {
+    if (!analysisId) return;
+    axios.get(`/api/analyses/${analysisId}/combiner`).then(r => {
+      const map = {};
+      r.data.forEach(row => { map[row.metric] = row; });
+      setD({
+       no_combiner: {
+  reduce_shuffle_bytes: map.reduce_shuffle_bytes?.no_combiner || 0,
+  map_output_materialized: map.map_output_materialized_bytes?.no_combiner || 0,  // ←
+  reduce_input_records: map.reduce_input_records?.no_combiner || 0,
+  spilled_records: map.spilled_records?.no_combiner || 0,
+  reduce_output_records: map.reduce_output_records?.no_combiner || 0,
+  map_output_records: map.map_output_records?.no_combiner || 0,
+  map_output_bytes: map.map_output_bytes?.no_combiner || 0,
+},
+with_combiner: {
+  reduce_shuffle_bytes: map.reduce_shuffle_bytes?.with_combiner || 0,
+  map_output_materialized: map.map_output_materialized_bytes?.with_combiner || 0,  // ←
+  reduce_input_records: map.reduce_input_records?.with_combiner || 0,
+  spilled_records: map.spilled_records?.with_combiner || 0,
+  reduce_output_records: map.reduce_output_records?.with_combiner || 0,
+  map_output_records: map.map_output_records?.with_combiner || 0,
+  map_output_bytes: map.map_output_bytes?.with_combiner || 0,
+  combine_output_records: map.combine_output_records?.with_combiner || 0,
+},
+        improvements: {
+          shuffle_reduction_pct: map.reduce_shuffle_bytes?.improvement_pct || 0,
+          reduce_input_reduction_pct: map.reduce_input_records?.improvement_pct || 0,
+          spilled_reduction_pct: map.spilled_records?.improvement_pct || 0,
+          output_identical: true,
+        }
+      });
+    });
+  }, [analysisId]);
   if (!d) return <div className="loading">Loading…</div>;
 
   const chart = [

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { getSecurity } from '../api.js';
+import axios from 'axios';
 
-export default function Security() {
+export default function Security({ analysisId }) {
   const [d, setD] = useState(null);
-  useEffect(() => { getSecurity().then(setD); }, []);
+  useEffect(() => {
+    if (!analysisId) return;
+    axios.get(`/api/analyses/${analysisId}/security`).then(r => setD(r.data));
+  }, [analysisId]);
   if (!d) return <div className="loading">Loading…</div>;
 
   return (

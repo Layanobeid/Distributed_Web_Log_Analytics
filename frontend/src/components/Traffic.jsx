@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { getTraffic } from '../api.js';
+import axios from 'axios';
 
 const COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16'];
 
-export default function Traffic() {
+export default function Traffic({ analysisId }) {
   const [d, setD] = useState(null);
-  useEffect(() => { getTraffic().then(setD); }, []);
+  useEffect(() => {
+    if (!analysisId) return;
+    axios.get(`/api/analyses/${analysisId}/traffic`).then(r => setD(r.data));
+  }, [analysisId]);
   if (!d) return <div className="loading">Loading…</div>;
-
+  
   return (
     <>
       <h2>Traffic Analysis</h2>
